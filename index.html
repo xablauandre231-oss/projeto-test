@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booty Lift Challenge — 30 Days</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(255, 105, 135, 0.15);
+        }
+
+        h1 {
+            color: #ff6987;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #ff9eb5;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .progress-banner {
+            background: linear-gradient(135deg, #ff6987 0%, #ffb3c6 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(255, 105, 135, 0.3);
+        }
+
+        .progress-text {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: white;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #ff6987;
+            font-size: 0.9em;
+        }
+
+        .progress-percentage {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 700;
+            font-size: 0.9em;
+            z-index: 1;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 105, 135, 0.25);
+        }
+
+        .day-card.completed {
+            background: linear-gradient(135deg, #ffebf0 0%, #fff 100%);
+            border: 2px solid #ff6987;
+        }
+
+        .day-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #ff6987;
+            margin-bottom: 10px;
+        }
+
+        .day-title {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+        }
+
+        .workout-view {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .workout-view.active {
+            display: block;
+        }
+
+        .back-button {
+            background: #ff6987;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #ff4d73;
+            transform: scale(1.05);
+        }
+
+        .workout-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ffe4e9;
+        }
+
+        .workout-day {
+            font-size: 2em;
+            color: #ff6987;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .workout-duration {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .exercise-list {
+            margin-bottom: 30px;
+        }
+
+        .exercise-item {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 3px solid #ffccd9;
+            box-shadow: 0 4px 15px rgba(255, 105, 135, 0.1);
+        }
+
+        .exercise-media {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #ffb3c6 0%, #ff6987 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-media img,
+        .exercise-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .exercise-media img,
+        .exercise-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .exercise-media-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .placeholder-text {
+            font-size: 0.4em;
+            font-weight: 600;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .exercise-content {
+            padding: 25px;
+        }
+
+        .exercise-name {
+            font-size: 1.3em;
+            color: #ff6987;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .exercise-emoji {
+            font-size: 1.2em;
+        }
+
+        .exercise-reps {
+            color: #ff9eb5;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .exercise-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .complete-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .motivational-quote {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid #ffccd9;
+            box-shadow: 0 4px 15px rgba(255, 105, 135, 0.1);
+        }
+
+        .motivational-quote p {
+            font-size: 1.2em;
+            color: #ff6987;
+            font-weight: 600;
+            line-height: 1.6;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .complete-button {
+            background: linear-gradient(135deg, #ff6987 0%, #ffb3c6 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 135, 0.3);
+        }
+
+        .complete-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 105, 135, 0.4);
+        }
+
+        .complete-button.completed {
+            background: #4caf50;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .dashboard {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .day-card {
+                padding: 20px;
+            }
+
+            .exercise-media {
+                height: 220px;
+                font-size: 4em;
+            }
+
+            .exercise-content {
+                padding: 20px;
+            }
+
+            .exercise-name {
+                font-size: 1.2em;
+            }
+
+            .motivational-quote p {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍑 Booty Lift Challenge 🍑</h1>
+            <p class="subtitle">30 Days to Sculpt & Strengthen Your Lower Body ✨</p>
+        </header>
+
+        <div id="dashboard-view">
+            <div class="progress-banner">
+                <p class="progress-text">💪 <span id="progress-count">0</span>/30 Days Completed</p>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar">
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard" id="dashboard"></div>
+        </div>
+
+        <div class="workout-view" id="workout-view">
+            <button class="back-button" onclick="showDashboard()">← Back to Dashboard</button>
+            <div class="workout-header">
+                <h2 class="workout-day" id="workout-day"></h2>
+                <p class="workout-duration">⏱️ Duration: ~60 minutes</p>
+            </div>
+            <div class="exercise-list" id="exercise-list"></div>
+            <div class="complete-section">
+                <button class="complete-button" id="complete-button" onclick="toggleComplete()">
+                    <span id="button-text">Mark as Completed ✅</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // VIDEO/IMAGE SOURCES - EDIT HERE
+        // ========================================
+        // Você pode usar:
+        // 1. Vídeos locais: 'videos/day1-ex1.mp4'
+        // 2. Links do YouTube: 'https://www.youtube.com/watch?v=VIDEO_ID'
+        // 3. Links curtos do YouTube: 'https://youtu.be/VIDEO_ID'
+        // 4. Imagens: 'images/exercise.jpg'
+        
+        const mediaSources = {
+            // DAY 1 - Foundation Day
+            '1-1': 'https://www.youtube.com/watch?v=l83R5PblSMA', // Bodyweight Squats
+            '1-2': 'https://www.youtube.com/watch?v=tqp5XQPpTxY', // Glute Bridges
+            '1-3': 'https://www.youtube.com/watch?v=g8-Ge9S0aUw', // Forward Lunges
+            '1-4': 'https://www.youtube.com/watch?v=AnU6NQHazOo', // Fire Hydrants
+            '1-5': 'https://www.youtube.com/watch?v=EtSJ8rwm5M8', // Donkey Kicks
+            '1-6': 'https://www.youtube.com/watch?v=6Li55TURhVg', // Wall Sit
+            
+            // DAY 2 - Activation & Burn
+            '2-1': 'https://www.youtube.com/watch?v=2SvNjQHHCx8', // Sumo Squats
+            '2-2': 'https://www.youtube.com/watch?v=sVfp4LN9niA', // Single-Leg Glute Bridges
+            '2-3': 'https://www.youtube.com/watch?v=xrPteyQLGAo', // Reverse Lunges
+            '2-4': 'https://www.youtube.com/watch?v=39vuP5xozsI', // Clamshells
+            '2-5': 'https://www.youtube.com/watch?v=TEXl2b3__S4', // Bulgarian Split Squats
+            '2-6': 'https://www.youtube.com/watch?v=q4rDeHYMcIg', // Plank Hold
+            
+            // DAY 3 - Power & Strength
+            '3-1': 'https://www.youtube.com/watch?v=BRfxI2Es2lE', // Jump Squats
+            '3-2': 'https://www.youtube.com/watch?v=7XuNzi5rcj4', // Hip Thrusts
+            '3-3': 'https://www.youtube.com/watch?v=mAgbXQdd4LM', // Walking Lunges
+            '3-4': 'https://www.youtube.com/watch?v=Dha6wZbFLbY', // Side-Lying Leg Lifts
+            '3-5': 'https://www.youtube.com/watch?v=2EyH9MN7hYE', // Curtsy Lunges
+            '3-6': 'https://www.youtube.com/watch?v=kLh-uczlPLg', // Mountain Climbers
+
+            // DAY 4 - Endurance Builder
+            '4-1': 'https://www.youtube.com/watch?v=QV0KBKANprw', // Pulse Squats
+            '4-2': 'https://www.youtube.com/watch?v=rzjQ8XpXt1Q', // Frog Pumps
+            '4-3': 'https://www.youtube.com/watch?v=JkacHtlPYds', // Skater Hops
+            '4-4': 'https://www.youtube.com/watch?v=PfEVKPyFiFQ', // Leg Circles
+            '4-5': 'https://www.youtube.com/watch?v=8ZBXkH6QHRY', // Plie Squat Pulses
+            '4-6': 'https://www.youtube.com/watch?v=sTvekaq6vOU', // High Knees
+
+            // DAY 5 - Recovery & Stretch
+            '5-1': 'https://www.youtube.com/watch?v=Xx4I1NEQ93o', // Slow Squats
+            '5-2': 'https://www.youtube.com/watch?v=xzIApQdjQnE', // Glute Bridge Hold
+            '5-3': 'https://www.youtube.com/watch?v=wfhXnLILqdk', // Step-Ups
+            '5-4': 'https://www.youtube.com/watch?v=pn2EZjEE_ZU', // Standing Glute Kickbacks
+            '5-5': 'https://www.youtube.com/watch?v=RW4ZvH22l48', // Lateral Band Walks
+            '5-6': 'https://www.youtube.com/watch?v=xcMOYrdHrkE', // Deep Stretching
+
+            // DAY 6 - Explosive Power
+            '6-1': 'https://www.youtube.com/watch?v=k7dmYdknbac', // Box Jumps
+            '6-2': 'https://www.youtube.com/watch?v=hk80eAoQshc', // Single-Leg Deadlifts
+            '6-3': 'https://www.youtube.com/watch?v=ekDtH6yQZm0', // Squat Jacks
+            '6-4': 'https://www.youtube.com/watch?v=KsYwYl13IDc', // Glute Bridge March
+            '6-5': 'https://www.youtube.com/watch?v=apsp_uuXZTU', // Side Lunges
+            '6-6': 'https://www.youtube.com/watch?v=kMMzEzHv3Js', // Burpees
+
+            // DAY 7 - Week 1 Complete
+            '7-1': 'https://www.youtube.com/watch?v=zBV3ceGyAxw', // Goblet Squats
+            '7-2': 'https://www.youtube.com/watch?v=Yqc8rKg_fz0', // Elevated Glute Bridges
+            '7-3': 'https://www.youtube.com/watch?v=xrPteyQLGAo', // Alternating Lunges
+            '7-4': 'https://www.youtube.com/watch?v=AnU6NQHazOo', // Rainbow Leg Lifts
+            '7-5': 'https://www.youtube.com/watch?v=E-wrrBgLfeQ', // Wall Sit with Leg Lifts
+            '7-6': 'https://www.youtube.com/watch?v=Wsz3yiwJoT0', // Celebration Stretch
+
+            // DAY 8 - Intensity Increase
+            '8-1': 'https://www.youtube.com/watch?v=P9Hxs237fVQ', // Tempo Squats
+            '8-2': 'https://www.youtube.com/watch?v=Zr2RLjIjCN0', // Banded Glute Bridges
+            '8-3': 'https://www.youtube.com/watch?v=O-rntsAALBo', // Jumping Lunges
+            '8-4': 'https://www.youtube.com/watch?v=FrOu6F-r43c', // Fire Hydrant Circles
+            '8-5': 'https://www.youtube.com/watch?v=QV0KBKANprw', // Sumo Squat Pulses
+            '8-6': 'https://www.youtube.com/watch?v=wnuLak2onoA', // Bicycle Crunches
+
+            // DAY 9 - Strength Focus
+            '9-1': 'https://www.youtube.com/watch?v=hxfv_PRP_mM', // Pistol Squat Progressions
+            '9-2': 'https://www.youtube.com/watch?v=VZMCSxWbu6s', // Hip Thrust Pulses
+            '9-3': 'https://www.youtube.com/watch?v=YrZ78Q3LsuY', // Diagonal Lunges
+            '9-4': 'https://www.youtube.com/watch?v=QwK97FU9fII', // Prone Leg Curls
+            '9-5': 'https://www.youtube.com/watch?v=VVEO_J1tIXU', // Star Jumps
+            '9-6': 'https://www.youtube.com/watch?v=BWQRVB4LyFI', // Side Plank Hip Dips
+
+            // DAY 10 - Peak Performance
+            '10-1': 'https://www.youtube.com/watch?v=n-iQ0x88IGM', // 1.5 Rep Squats
+            '10-2': 'https://www.youtube.com/watch?v=vYHqQmurSUk', // Single-Leg Hip Thrusts
+            '10-3': 'https://www.youtube.com/watch?v=YCX2HGd0nLQ', // Lunge Pulses
+            '10-4': 'https://www.youtube.com/watch?v=_nDwMxCHLnA', // Standing Fire Hydrants
+            '10-5': 'https://www.youtube.com/watch?v=_vWhr-4d5q4', // Squat to Calf Raise
+            '10-6': 'https://www.youtube.com/watch?v=DJQGX2J4IVw', // Russian Twists
+
+            // DAY 11 - Metabolic Blast
+            '11-1': 'https://www.youtube.com/watch?v=bEHWT3BfZ20', // Squat Thrusters
+            '11-2': 'https://www.youtube.com/watch?v=bTb2OJ4XLIE', // Glute Bridge Walkouts
+            '11-3': 'https://www.youtube.com/watch?v=jr5m3BKLz2Q', // Lateral Lunge to Curtsy
+            '11-4': 'https://www.youtube.com/watch?v=QaTh15GsgHk', // Donkey Kick Pulses
+            '11-5': 'https://www.youtube.com/watch?v=iIkJzj59TRY', // Surrender Squats
+            '11-6': 'https://www.youtube.com/watch?v=3VpkyIcnT64', // Plank Jacks
+
+            // DAY 12 - Endurance Challenge
+            '12-1': 'https://www.youtube.com/watch?v=QifjltKUMCk', // 100 Rep Squat Challenge
+            '12-2': 'https://www.youtube.com/watch?v=I7Zwyzr8COk', // Elevated Single-Leg Bridges
+            '12-3': 'https://www.youtube.com/watch?v=fW8JUM9DTVg', // Around the World Lunges
+            '12-4': 'https://www.youtube.com/watch?v=ZB1SwBRVLCc', // Flutter Kicks
+            '12-5': 'https://www.youtube.com/watch?v=xsGltjEYc_g', // Plie Squat Holds
+            '12-6': 'https://www.youtube.com/watch?v=cF8JRSKC-BM', // Jump Rope Simulation
+
+            // DAY 13 - Form Perfection
+            '13-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Slow Motion Squats
+            '13-2': 'https://www.youtube.com/watch?v=cmkMMjo0fRo', // Isometric Glute Bridge
+            '13-3': 'https://www.youtube.com/watch?v=eNuRBIUWtMw', // Controlled Lunges
+            '13-4': 'https://www.youtube.com/watch?v=6YLFp4AveOo', // Extended Leg Pulses
+            '13-5': 'https://www.youtube.com/watch?v=i1GLD_-nMLM', // Pause Squats
+            '13-6': 'https://www.youtube.com/watch?v=DdUKPepLsTw', // Dead Bug
+
+            // DAY 14 - Week 2 Complete
+            '14-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Complex Squat Series
+            '14-2': 'https://www.youtube.com/watch?v=Xp33YgPZgns', // Glute Bridge Complex
+            '14-3': 'https://www.youtube.com/watch?v=iHBZiO5rDQ8', // Lunge Burnout
+            '14-4': 'https://www.youtube.com/watch?v=htBP2VlPHVs', // Hip Abduction Series
+            '14-5': 'https://www.youtube.com/watch?v=cWTZ8Am1Ee0', // Wall Sit Max Hold
+            '14-6': 'https://www.youtube.com/watch?v=MB6WoyYMEHM', // Recovery Yoga Flow
+
+            // DAY 15 - Advanced Progressions
+            '15-1': 'https://www.youtube.com/watch?v=FcQ77QxcotE', // Shrimp Squats
+            '15-2': 'https://www.youtube.com/watch?v=iuwhUHCQGts', // Deficit Hip Thrusts
+            '15-3': 'https://www.youtube.com/watch?v=o422UGQXVgs', // Bulgarian Squat Jumps
+            '15-4': 'https://www.youtube.com/watch?v=O5-ROTyo2dA', // Banded Kickbacks
+            '15-5': 'https://www.youtube.com/watch?v=jlL3aA8c5RI', // Squat Hold with Arm Reaches
+            '15-6': 'https://www.youtube.com/watch?v=0HFXsIMKqUg', // Inchworms
+
+            // DAY 16 - Power & Agility
+            '16-1': 'https://www.youtube.com/watch?v=uhz-ia-2UcM', // Broad Jumps
+            '16-2': 'https://www.youtube.com/watch?v=5EbucpOwu8k', // Single-Leg Glute Bridge Pulses
+            '16-3': 'https://www.youtube.com/watch?v=soqQy4dzEts', // Lateral Bound
+            '16-4': 'https://www.youtube.com/watch?v=GBH5KnZi6xQ', // Kneeling Squat
+            '16-5': 'https://www.youtube.com/watch?v=qGk0MTjwLPo', // Tuck Jumps
+            '16-6': 'https://www.youtube.com/watch?v=t8XLor7unqU', // Bear Crawls
+
+            // DAY 17 - Hypertrophy Focus
+            '17-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Pause Rep Squats
+            '17-2': 'https://www.youtube.com/watch?v=rzjQ8XpXt1Q', // Frog Pump Max Reps
+            '17-3': 'https://www.youtube.com/watch?v=G5fqHk7zF3M', // Static Lunge Holds
+            '17-4': 'https://www.youtube.com/watch?v=Etwx61g_gAA', // Lateral Leg Raises
+            '17-5': 'https://www.youtube.com/watch?v=JGD_aMeKBJY', // Sissy Squats
+            '17-6': 'https://www.youtube.com/watch?v=EsnM8eBtazU', // Hollow Body Hold
+
+            // DAY 18 - Metabolic Conditioning
+            '18-1': 'https://www.youtube.com/watch?v=FyKEQp7EK9M', // Squat to Lunge Complex
+            '18-2': 'https://www.youtube.com/watch?v=RidJUgvVUR8', // Bridge to Leg Curl
+            '18-3': 'https://www.youtube.com/watch?v=KOTEyGY93OY', // Speed Skaters
+            '18-4': 'https://www.youtube.com/watch?v=l2MpS_ecFik', // Reverse Leg Lifts
+            '18-5': 'https://www.youtube.com/watch?v=bQeVwspNM7Y', // Pop Squats
+            '18-6': 'https://www.youtube.com/watch?v=7UVgs18Y1P4', // V-Ups
+
+            // DAY 19 - Unilateral Strength
+            '19-1': 'https://www.youtube.com/watch?v=dj3qYIRVtBI', // Single-Leg Deadlift Complex
+            '19-2': 'https://www.youtube.com/watch?v=VpQ0WUZpqFo', // Split Stance Hip Thrust
+            '19-3': 'https://www.youtube.com/watch?v=__V4UEzKSBg', // Single-Leg Box Squats
+            '19-4': 'https://www.youtube.com/watch?v=aPbiOoNz2Ws', // Standing Abduction Hold
+            '19-5': 'https://www.youtube.com/watch?v=tdSOoPOqqDQ', // Kickback to Fire Hydrant
+            '19-6': 'https://www.youtube.com/watch?v=t42_upkjgV8', // Leg Scissors
+
+            // DAY 20 - Peak Week Power
+            '20-1': 'https://www.youtube.com/watch?v=DxzbXy0lC6Y', // Depth Jump to Squat
+            '20-2': 'https://www.youtube.com/watch?v=qoQlEUdqVhk', // Weighted Bridge Holds
+            '20-3': 'https://www.youtube.com/watch?v=1Nwxc3lJ0yE', // Explosive Lunge Switches
+            '20-4': 'https://www.youtube.com/watch?v=altA7815AGs', // Hip Circle
+            '20-5': 'https://www.youtube.com/watch?v=3hFSBSt6ob8', // Prisoner Squat Jumps
+            '20-6': 'https://www.youtube.com/watch?v=fxrmaUVAajo', // Seal Jacks
+
+            // DAY 21 - Week 3 Champion
+            '21-1': 'https://www.youtube.com/watch?v=YB74qIOyJNk', // Ultimate Squat Ladder
+            '21-2': 'https://www.youtube.com/watch?v=tqp5XQPpTxY', // Bridge Marathon
+            '21-3': 'https://www.youtube.com/watch?v=zLYwhoL7Q-Q', // Walking Lunge Circuit
+            '21-4': 'https://www.youtube.com/watch?v=BNDw4ciQoQI', // Glute Circuit Burnout
+            '21-5': 'https://www.youtube.com/watch?v=-cdph8hv0O0', // Wall Sit Competition
+            '21-6': 'https://www.youtube.com/watch?v=yu-RvNiuSi4', // Victory Celebration Flow
+
+            // DAY 22 - Advanced Techniques
+            '22-1': 'https://www.youtube.com/watch?v=j3-_O3lvqf0', // 1.5 Rep Hip Thrusts
+            '22-2': 'https://www.youtube.com/watch?v=pvz7k5gO-DE', // Dragon Flags
+            '22-3': 'https://www.youtube.com/watch?v=WZ2-Q1p8w1s', // Plyometric Lunges
+            '22-4': 'https://www.youtube.com/watch?v=4Vhq0zakuiA', // Elevated Leg Circles
+            '22-5': 'https://www.youtube.com/watch?v=2EyH9MN7hYE', // Tempo Curtsy Lunges
+            '22-6': 'https://www.youtube.com/watch?v=sgd8n917Zv0', // Turkish Get-Up
+
+            // DAY 23 - Volume Training
+            '23-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // High-Rep Squats
+            '23-2': 'https://www.youtube.com/watch?v=tqp5XQPpTxY', // Continuous Bridges
+            '23-3': 'https://www.youtube.com/watch?v=xrPteyQLGAo', // Lunge Accumulation
+            '23-4': 'https://www.youtube.com/watch?v=CmEIkptInmA', // Leg Raise Ladder
+            '23-5': 'https://www.youtube.com/watch?v=uaei65Pd5es', // Burpee Pyramid
+            '23-6': 'https://www.youtube.com/watch?v=itJE4neqDJw', // Full Body Stretch Circuit
+
+            // DAY 24 - Strength Peaks
+            '24-1': 'https://www.youtube.com/watch?v=pylK4ajsa_8', // Loaded Squat Holds
+            '24-2': 'https://www.youtube.com/watch?v=5ZWh2ErwvLI', // Eccentric Hip Thrusts
+            '24-3': 'https://www.youtube.com/watch?v=d_mZ-pNMr0U', // Single-Leg Squat Progressions
+            '24-4': 'https://www.youtube.com/watch?v=nrQXdp8BMGo', // Isometric Leg Hold Series
+            '24-5': 'https://www.youtube.com/watch?v=cIkkHg8YZQU', // Plyo Lunge to Jump
+            '24-6': 'https://www.youtube.com/watch?v=Fuccu9GFO6g', // Windshield Wipers
+
+            // DAY 25 - Endurance Mastery
+            '25-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // 20-Minute EMOM Squats
+            '25-2': 'https://www.youtube.com/watch?v=2aTRBuExNbM', // Tabata Glute Bridges
+            '25-3': 'https://www.youtube.com/watch?v=vUWmxHW9jR0', // Walking Lunge Miles
+            '25-4': 'https://www.youtube.com/watch?v=T9R56KQ4PdA', // Plank to Downward Dog Flow
+            '25-5': 'https://www.youtube.com/watch?v=_izLJ0giePc', // Squat Hold Competition
+            '25-6': 'https://www.youtube.com/watch?v=6Rp4c62fbVw', // Foam Rolling Recovery
+
+            // DAY 26 - Peak Performance
+            '26-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Max Effort Squat Test
+            '26-2': 'https://www.youtube.com/watch?v=Xp33YgPZgns', // Glute Bridge Max Hold
+            '26-3': 'https://www.youtube.com/watch?v=MxfTNXSFiYI', // Lunge Complex Supreme
+            '26-4': 'https://www.youtube.com/watch?v=v6_GqeEH_F0', // Single-Leg Mastery
+            '26-5': 'https://www.youtube.com/watch?v=BRfxI2Es2lE', // Plyometric Finale
+            '26-6': 'https://www.youtube.com/watch?v=yIcjAEs18TQ', // Meditation & Stretch
+
+            // DAY 27 - Transformation Week
+            '27-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Every Rep Counts Squats
+            '27-2': 'https://www.youtube.com/watch?v=u8kCSqqVI5g', // Bridge Variations Circuit
+            '27-3': 'https://www.youtube.com/watch?v=xrPteyQLGAo', // Lunge Pattern Mastery
+            '27-4': 'https://www.youtube.com/watch?v=BNDw4ciQoQI', // Kickback Marathon
+            '27-5': 'https://www.youtube.com/watch?v=Z90xpWvuUPs', // Core Crusher Circuit
+            '27-6': 'Walk', // Active Recovery Walk
+
+            // DAY 28 - Week 4 Victory
+            '28-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Champion Squat Pyramid
+            '28-2': 'https://www.youtube.com/watch?v=iHBZiO5rDQ8', // Ultimate Glute Burnout
+            '28-3': 'https://www.youtube.com/watch?v=zLYwhoL7Q-Q', // Walking Lunge Final Test
+            '28-4': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Full Leg Circuit
+            '28-5': 'Victory Cardio Dance', // Victory Cardio Dance
+            '28-6': 'https://www.youtube.com/watch?v=tnZ96Y2C28Y', // Celebration Stretch
+
+            // DAY 29 - Final Push
+            '29-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Everything Squat Complex
+            '29-2': 'https://www.youtube.com/watch?v=v6_GqeEH_F0', // Bridge to the Limit
+            '29-3': 'https://www.youtube.com/watch?v=zwg59Pd_VPs', // Lunge Gauntlet
+            '29-4': 'https://www.youtube.com/watch?v=vYHqQmurSUk', // Single-Leg Showcase
+            '29-5': 'https://www.youtube.com/watch?v=dvggf9hPwtM', // Cardio Explosion
+            '29-6': 'rest', // Mental Preparation
+
+            // DAY 30 - FINAL DAY CHAMPION
+            '30-1': 'https://www.youtube.com/watch?v=xqvCmoLULNY', // Victory Lap: 500 Squats
+            '30-2': 'https://www.youtube.com/watch?v=Xp33YgPZgns', // Glute Bridge Celebration
+            '30-3': 'https://www.youtube.com/watch?v=tQNktxPkSeE', // The Final Lunge Journey
+            '30-4': '20 reps each', // Complete Exhibition
+            '30-5': 'Victory cardio', // Champion's Cardio
+            '30-6': 'https://www.youtube.com/watch?v=JthP9CJl58o', // Victory Meditation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+           
+            // Continue o padrão para os outros dias...
+            // Exemplo com YouTube:
+            // '4-1': 'https://www.youtube.com/watch?v=abc123',
+            // '4-2': 'https://youtu.be/xyz789',
+        };
+
+        // Função para extrair ID do YouTube
+        function getYouTubeID(url) {
+            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[2].length === 11) ? match[2] : null;
+        }
+
+        // Função para verificar se é link do YouTube
+        function isYouTubeUrl(url) {
+            return url && (url.includes('youtube.com') || url.includes('youtu.be'));
+        }
+
+        const workouts = {
+            1: {
+                title: "Foundation Day",
+                quote: "Every expert was once a beginner. You've got this! 🍑✨",
+                exercises: [
+                    {name: "Bodyweight Squats", emoji: "🏋️", reps: "4 sets × 15 reps", desc: "Stand with feet shoulder-width apart. Lower down by bending knees while keeping chest up. Push through heels to return."},
+                    {name: "Glute Bridges", emoji: "🌉", reps: "4 sets × 20 reps", desc: "Lie on back with knees bent. Lift hips by squeezing glutes until body forms straight line. Hold for 2 seconds at top."},
+                    {name: "Forward Lunges", emoji: "🦵", reps: "3 sets × 12 reps each leg", desc: "Step forward with one leg and lower hips until both knees are at 90 degrees. Push back to starting position."},
+                    {name: "Fire Hydrants", emoji: "🔥", reps: "3 sets × 15 reps each side", desc: "On hands and knees, lift one leg out to the side while keeping knee bent at 90 degrees. Control the movement."},
+                    {name: "Donkey Kicks", emoji: "🦓", reps: "3 sets × 20 reps each leg", desc: "From hands and knees, kick one leg back and up while keeping knee bent. Squeeze glutes at the top."},
+                    {name: "Wall Sit", emoji: "🧱", reps: "3 sets × 45 seconds", desc: "Lean against wall and lower into sitting position with thighs parallel to ground. Hold position."}
+                ]
+            },
+            2: {
+                title: "Activation & Burn",
+                quote: "The burn you feel today is the strength you'll have tomorrow 💪✨",
+                exercises: [
+                    {name: "Sumo Squats", emoji: "💪", reps: "4 sets × 18 reps", desc: "Wide stance with toes pointed out. Squat down keeping knees tracking over toes. Great for inner thighs and glutes."},
+                    {name: "Single-Leg Glute Bridges", emoji: "🌟", reps: "4 sets × 12 reps each", desc: "Bridge position with one leg extended. Lift hips using only one leg. Increases intensity significantly."},
+                    {name: "Reverse Lunges", emoji: "⬅️", reps: "3 sets × 15 reps each", desc: "Step backward into lunge. Push through front heel to return. Easier on knees than forward lunges."},
+                    {name: "Clamshells", emoji: "🐚", reps: "3 sets × 20 reps each", desc: "Lie on side with knees bent. Open top knee while keeping feet together. Targets gluteus medius."},
+                    {name: "Bulgarian Split Squats", emoji: "🇧🇬", reps: "3 sets × 10 reps each", desc: "Rear foot elevated on chair or step. Lower front leg into lunge. Advanced single-leg exercise."},
+                    {name: "Plank Hold", emoji: "📏", reps: "3 sets × 60 seconds", desc: "Forearm plank position. Keep body straight from head to heels. Engage core throughout."}
+                ]
+            },
+            3: {
+                title: "Power & Strength",
+                quote: "Strong is the new beautiful, and you're becoming both! 🌟💕",
+                exercises: [
+                    {name: "Jump Squats", emoji: "🚀", reps: "4 sets × 12 reps", desc: "Regular squat followed by explosive jump. Land softly and immediately go into next rep. Builds power."},
+                    {name: "Hip Thrusts", emoji: "⬆️", reps: "4 sets × 20 reps", desc: "Upper back on bench or couch. Drive through heels to lift hips high. Peak glute activation exercise."},
+                    {name: "Walking Lunges", emoji: "🚶", reps: "3 sets × 20 steps total", desc: "Continuous lunges moving forward. Great for balance and coordination. Use hallway or open space."},
+                    {name: "Side-Lying Leg Lifts", emoji: "📐", reps: "3 sets × 18 reps each", desc: "Lie on side and lift top leg straight up. Keep toes pointed forward. Works outer thighs and hips."},
+                    {name: "Curtsy Lunges", emoji: "👗", reps: "3 sets × 12 reps each", desc: "Step back and across behind standing leg. Targets glutes from different angle."},
+                    {name: "Mountain Climbers", emoji: "⛰️", reps: "3 sets × 30 seconds", desc: "Plank position, alternate driving knees toward chest. Keep core tight. Cardio burn."}
+                ]
+            },
+            4: {
+                title: "Endurance Builder",
+                quote: "You're one day closer to your dream booty! Keep pushing 🍑✨",
+                exercises: [
+                    {name: "Pulse Squats", emoji: "📳", reps: "4 sets × 25 reps", desc: "Hold squat position and pulse up and down in small movements. Burns intensely. Keep tension constant."},
+                    {name: "Frog Pumps", emoji: "🐸", reps: "4 sets × 30 reps", desc: "Bridge position with feet together and knees out. Pulse hips up rapidly. Intense glute pump."},
+                    {name: "Skater Hops", emoji: "⛸️", reps: "3 sets × 20 reps total", desc: "Lateral jumps from side to side. Land on one foot then hop to other side. Builds lateral strength."},
+                    {name: "Leg Circles", emoji: "⭕", reps: "3 sets × 15 each direction per leg", desc: "On hands and knees, extended leg makes circles in the air. Forward then backward."},
+                    {name: "Plie Squat Pulses", emoji: "🩰", reps: "4 sets × 20 reps", desc: "Wide stance, toes out. Hold bottom of squat and pulse. Ballet-inspired glute burner."},
+                    {name: "High Knees", emoji: "🏃", reps: "3 sets × 45 seconds", desc: "Run in place bringing knees to hip height. Quick tempo. Great for cardio and hip flexors."}
+                ]
+            },
+            5: {
+                title: "Recovery & Stretch",
+                quote: "Rest is not laziness, it's essential for growth. Proud of you! 🧘💖",
+                exercises: [
+                    {name: "Slow Squats", emoji: "🐌", reps: "3 sets × 10 reps", desc: "Take 5 seconds down, 5 seconds up. Focus on perfect form. Time under tension builds strength."},
+                    {name: "Glute Bridge Hold", emoji: "🎯", reps: "3 sets × 45 seconds", desc: "Hold bridge position at top. Squeeze glutes continuously. Isometric strength builder."},
+                    {name: "Step-Ups", emoji: "📦", reps: "3 sets × 15 reps each", desc: "Step up onto sturdy chair or bench. Drive through heel. Step down controlled."},
+                    {name: "Standing Glute Kickbacks", emoji: "👢", reps: "3 sets × 20 reps each", desc: "Standing, kick one leg straight back. Squeeze glute at top. Use wall for balance if needed."},
+                    {name: "Lateral Band Walks", emoji: "↔️", reps: "3 sets × 15 steps each way", desc: "Simulate resistance band around knees. Small steps side to side. Even without band, stay low."},
+                    {name: "Deep Stretching", emoji: "🧘", reps: "10 minutes full routine", desc: "Pigeon pose, figure-4 stretch, hamstring stretch, quad stretch. Hold each 60 seconds per side."}
+                ]
+            },
+            6: {
+                title: "Explosive Power",
+                quote: "The only bad workout is the one that didn't happen. You showed up! 🚀💪",
+                exercises: [
+                    {name: "Box Jumps", emoji: "📦", reps: "4 sets × 10 reps", desc: "Jump onto sturdy elevated surface. Step down carefully. Explosive power development."},
+                    {name: "Single-Leg Deadlifts", emoji: "🦩", reps: "4 sets × 12 reps each", desc: "Balance on one leg, hinge at hip while extending other leg back. Works hamstrings and balance."},
+                    {name: "Squat Jacks", emoji: "✂️", reps: "3 sets × 20 reps", desc: "Squat position, jump feet in and out. Adds cardio element to squat hold."},
+                    {name: "Glute Bridge March", emoji: "🥁", reps: "3 sets × 20 reps total", desc: "Hold bridge, alternate lifting one foot off ground. Challenges stability and glute activation."},
+                    {name: "Side Lunges", emoji: "↕️", reps: "3 sets × 12 reps each", desc: "Step wide to side and squat down on that leg. Works inner and outer thighs."},
+                    {name: "Burpees", emoji: "💥", reps: "3 sets × 12 reps", desc: "Full body explosive movement. Squat, plank, push-up, jump up. Ultimate conditioning."}
+                ]
+            },
+            7: {
+                title: "Week 1 Complete",
+                quote: "Week 1 DONE! You're stronger than you were 7 days ago! 🎉👑",
+                exercises: [
+                    {name: "Goblet Squats", emoji: "🏆", reps: "4 sets × 15 reps", desc: "Hold weight at chest (book, water jug). Deep squat. Builds strength and mobility."},
+                    {name: "Elevated Glute Bridges", emoji: "⬆️", reps: "4 sets × 18 reps", desc: "Feet on elevated surface, bridge up. Increases range of motion for glutes."},
+                    {name: "Alternating Lunges", emoji: "🔄", reps: "4 sets × 20 reps total", desc: "Switch legs each rep. Continuous movement keeps heart rate up."},
+                    {name: "Rainbow Leg Lifts", emoji: "🌈", reps: "3 sets × 12 reps each", desc: "From all fours, lift leg and sweep it in arc from side to side. Full glute activation."},
+                    {name: "Wall Sit with Leg Lifts", emoji: "🦵", reps: "3 sets × 10 lifts each leg", desc: "Hold wall sit, alternate lifting one leg straight out. Brutal quad and glute combo."},
+                    {name: "Celebration Stretch", emoji: "🎉", reps: "10 minutes", desc: "Full body stretching routine. You've completed week one! Stretch and recover well."}
+                ]
+            },
+            8: {
+                title: "Intensity Increase",
+                quote: "Challenge yourself, because no one else is going to do it for you! 💥✨",
+                exercises: [
+                    {name: "Tempo Squats", emoji: "⏱️", reps: "4 sets × 12 reps", desc: "3 seconds down, 1 second hold, 1 second up. Increases time under tension dramatically."},
+                    {name: "Banded Glute Bridges", emoji: "🔗", reps: "4 sets × 25 reps", desc: "Simulate resistance band above knees. Push knees out as you bridge. Activates outer glutes."},
+                    {name: "Jumping Lunges", emoji: "🦘", reps: "3 sets × 16 reps total", desc: "Switch legs mid-air between lunges. Advanced plyometric exercise. High intensity."},
+                    {name: "Fire Hydrant Circles", emoji: "⭕", reps: "3 sets × 10 circles each way per leg", desc: "Fire hydrant position, make circles with knee. Forward then backward."},
+                    {name: "Sumo Squat Pulses", emoji: "🎵", reps: "4 sets × 30 pulses", desc: "Hold bottom of sumo squat, rapid small pulses. Incredible burn in glutes and inner thighs."},
+                    {name: "Bicycle Crunches", emoji: "🚲", reps: "3 sets × 30 reps", desc: "Core work. Alternate elbow to opposite knee. Keep lower back pressed down."}
+                ]
+            },
+            9: {
+                title: "Strength Focus",
+                quote: "Your body can stand almost anything. It's your mind you have to convince! 🧠💪",
+                exercises: [
+                    {name: "Pistol Squat Progressions", emoji: "🔫", reps: "3 sets × 6 reps each", desc: "Single leg squat. Use assistance if needed. Ultimate lower body strength exercise."},
+                    {name: "Hip Thrust Pulses", emoji: "📳", reps: "4 sets × 25 reps", desc: "Hold top of hip thrust, rapid pulses. Maximum glute activation and pump."},
+                    {name: "Diagonal Lunges", emoji: "↗️", reps: "3 sets × 12 reps each", desc: "Lunge at 45-degree angle. Hits glutes from unique angle. Four directions total."},
+                    {name: "Prone Leg Curls", emoji: "🛏️", reps: "3 sets × 20 reps", desc: "Lie face down, bend knees bringing heels to glutes. Targets hamstrings. Can add ankle weights."},
+                    {name: "Star Jumps", emoji: "⭐", reps: "3 sets × 15 reps", desc: "Explosive jump with arms and legs spreading into star shape. Full body power."},
+                    {name: "Side Plank Hip Dips", emoji: "📐", reps: "3 sets × 12 reps each side", desc: "Side plank, lower hip to ground and lift back up. Obliques and glute stabilizers."}
+                ]
+            },
+            10: {
+                title: "Peak Performance",
+                quote: "Sweat is magic. Cover yourself in it daily to grant your wishes! ✨💦",
+                exercises: [
+                    {name: "1.5 Rep Squats", emoji: "🔢", reps: "4 sets × 10 reps", desc: "Full squat down, up halfway, back down, then full up equals one rep. Brutal but effective."},
+                    {name: "Single-Leg Hip Thrusts", emoji: "🎯", reps: "4 sets × 15 reps each", desc: "One leg hip thrust. Other leg extended. Most challenging glute exercise variation."},
+                    {name: "Lunge Pulses", emoji: "💓", reps: "3 sets × 15 pulses each leg", desc: "Hold bottom of lunge, small pulses up and down. Quad and glute burner."},
+                    {name: "Standing Fire Hydrants", emoji: "🧍", reps: "3 sets × 20 reps each", desc: "Standing version. Lift bent leg out to side. Balance challenge plus glute work."},
+                    {name: "Squat to Calf Raise", emoji: "🦶", reps: "4 sets × 12 reps", desc: "Squat down, as you stand up, rise onto toes. Combines leg exercises."},
+                    {name: "Russian Twists", emoji: "🇷🇺", reps: "3 sets × 30 reps", desc: "Seated, lean back slightly, rotate torso side to side. Core rotational strength."}
+                ]
+            },
+            11: {
+                title: "Metabolic Blast",
+                quote: "The pain you feel today will be the power you feel tomorrow! 🔥🍑",
+                exercises: [
+                    {name: "Squat Thrusters", emoji: "🚀", reps: "4 sets × 15 reps", desc: "Squat down, explode up into overhead reach. Full body power exercise."},
+                    {name: "Glute Bridge Walkouts", emoji: "🚶", reps: "3 sets × 10 walkouts", desc: "Bridge position, walk feet out then back in. Maintain bridge throughout."},
+                    {name: "Lateral Lunge to Curtsy", emoji: "🎭", reps: "3 sets × 12 reps each", desc: "Side lunge, return to center, curtsy lunge. Complex movement pattern."},
+                    {name: "Donkey Kick Pulses", emoji: "📳", reps: "4 sets × 20 pulses each", desc: "Hold donkey kick at top, rapid small pulses. Intense glute activation."},
+                    {name: "Surrender Squats", emoji: "🙌", reps: "3 sets × 12 reps", desc: "From kneeling, stand up one leg at a time, reverse. Challenging coordination."},
+                    {name: "Plank Jacks", emoji: "🃏", reps: "3 sets × 20 reps", desc: "Plank position, jump feet out and in. Core and cardio combination."}
+                ]
+            },
+            12: {
+                title: "Endurance Challenge",
+                quote: "You don't have to be great to start, but you have to start to be great! 🌟💖",
+                exercises: [
+                    {name: "100 Rep Squat Challenge", emoji: "💯", reps: "100 total reps (take breaks)", desc: "Complete 100 bodyweight squats. Take mini breaks when needed. Mental toughness."},
+                    {name: "Elevated Single-Leg Bridges", emoji: "🌉", reps: "3 sets × 15 reps each", desc: "One foot on elevated surface, other leg extended. Maximum glute stretch and contraction."},
+                    {name: "Around the World Lunges", emoji: "🌍", reps: "3 sets × 12 reps (all directions)", desc: "Lunge forward, side, back, and curtsy on same leg. Complete circuit."},
+                    {name: "Flutter Kicks", emoji: "🏊", reps: "3 sets × 45 seconds", desc: "Lie on back, small rapid leg kicks. Lower abs and hip flexors."},
+                    {name: "Plie Squat Holds", emoji: "⏸️", reps: "3 sets × 45 seconds", desc: "Hold bottom of plie squat. Isometric endurance challenge. Inner thigh burn."},
+                    {name: "Jump Rope Simulation", emoji: "🪢", reps: "3 sets × 60 seconds", desc: "Jumping in place with rope motion. Great cardio finisher."}
+                ]
+            },
+            13: {
+                title: "Form Perfection",
+                quote: "Quality over quantity. Perfect your form, perfect your results! 🎯✨",
+                exercises: [
+                    {name: "Slow Motion Squats", emoji: "🐢", reps: "3 sets × 8 reps", desc: "10 seconds down, 10 seconds up. Focus entirely on perfect form and control."},
+                    {name: "Isometric Glute Bridge", emoji: "⏱️", reps: "3 sets × 60 seconds", desc: "Hold bridge at top for full minute. Pure glute endurance work."},
+                    {name: "Controlled Lunges", emoji: "🎯", reps: "3 sets × 10 reps each", desc: "3 seconds down, 3 seconds up. Quality over quantity. Feel every muscle."},
+                    {name: "Extended Leg Pulses", emoji: "📏", reps: "3 sets × 25 reps each", desc: "All fours, leg extended straight back, small pulses up. Hamstring and glute focus."},
+                    {name: "Pause Squats", emoji: "⏸️", reps: "4 sets × 10 reps", desc: "Squat down, hold bottom for 3 seconds, explode up. Builds explosive power."},
+                    {name: "Dead Bug", emoji: "🐛", reps: "3 sets × 20 reps", desc: "On back, opposite arm and leg extend. Core stability and coordination."}
+                ]
+            },
+            14: {
+                title: "Week 2 Complete",
+                quote: "Halfway there! You're crushing it, queen! Keep that momentum! 👑🎊",
+                exercises: [
+                    {name: "Complex Squat Series", emoji: "🎬", reps: "4 rounds of full series", desc: "10 regular squats + 10 sumo + 10 pulses + 10 jump squats. No rest between."},
+                    {name: "Glute Bridge Complex", emoji: "🌉", reps: "4 rounds of series", desc: "20 bridges + 20 pulses + 20 single-leg (10 each) + 20 march. Glute destruction."},
+                    {name: "Lunge Burnout", emoji: "🔥", reps: "3 sets × 50 total reps", desc: "Alternating lunges until failure. Mental and physical endurance test."},
+                    {name: "Hip Abduction Series", emoji: "↔️", reps: "3 sets × all variations", desc: "Side lying lifts, fire hydrants, standing abduction. 15 reps each, same leg."},
+                    {name: "Wall Sit Max Hold", emoji: "⏱️", reps: "3 attempts (max time)", desc: "Hold wall sit as long as possible. Beat your time each set."},
+                    {name: "Recovery Yoga Flow", emoji: "🧘", reps: "15 minutes", desc: "Full lower body yoga routine. You've earned it! Week 2 complete. Proud of you!"}
+                ]
+            },
+            15: {
+                title: "Advanced Progressions",
+                quote: "Level up! You're ready for this. Trust your strength! 📈💪",
+                exercises: [
+                    {name: "Shrimp Squats", emoji: "🦐", reps: "3 sets × 8 reps each", desc: "Single leg squat with back leg bent behind you. Advanced strength and balance."},
+                    {name: "Deficit Hip Thrusts", emoji: "📈", reps: "4 sets × 20 reps", desc: "Shoulders elevated even higher. Increases range of motion for maximum glute stretch."},
+                    {name: "Bulgarian Squat Jumps", emoji: "💥", reps: "3 sets × 10 reps each", desc: "Explosive jumps from Bulgarian split position. Plyometric power builder."},
+                    {name: "Banded Kickbacks", emoji: "🔗", reps: "3 sets × 20 reps each", desc: "Simulate band around ankle. Controlled kickbacks standing. Focus on glute contraction."},
+                    {name: "Squat Hold with Arm Reaches", emoji: "🙆", reps: "3 sets × 10 reaches", desc: "Hold squat position, reach arms overhead alternating. Adds balance challenge."},
+                    {name: "Inchworms", emoji: "🐛", reps: "3 sets × 12 reps", desc: "Bend over, walk hands out to plank, walk feet to hands. Full body mobility and core."}
+                ]
+            },
+            16: {
+                title: "Power & Agility",
+                quote: "Be stronger than your excuses. You're doing amazing! 🦘✨",
+                exercises: [
+                    {name: "Broad Jumps", emoji: "🦘", reps: "4 sets × 10 reps", desc: "Jump forward as far as possible. Explosive horizontal power. Land softly and reset."},
+                    {name: "Single-Leg Glute Bridge Pulses", emoji: "📳", reps: "4 sets × 20 pulses each", desc: "One leg bridge with pulses at top. Incredible glute pump and isolation."},
+                    {name: "Lateral Bound", emoji: "↔️", reps: "3 sets × 12 reps each side", desc: "Single leg lateral jump, stick landing. Balance and lateral power development."},
+                    {name: "Kneeling Squat", emoji: "🧎", reps: "3 sets × 15 reps", desc: "From tall kneeling, sit back onto heels then drive hips forward. Unique quad and glute hit."},
+                    {name: "Tuck Jumps", emoji: "🦘", reps: "3 sets × 12 reps", desc: "Jump and bring knees to chest. Explosive power and core strength."},
+                    {name: "Bear Crawls", emoji: "🐻", reps: "3 sets × 30 seconds", desc: "On hands and feet, crawl forward and backward. Full body coordination and strength."}
+                ]
+            },
+            17: {
+                title: "Hypertrophy Focus",
+                quote: "Muscles are built with consistency and patience. You have both! 💎💪",
+                exercises: [
+                    {name: "Pause Rep Squats", emoji: "⏸️", reps: "5 sets × 8 reps", desc: "Pause for 5 seconds at bottom of each squat. Maximum time under tension for growth."},
+                    {name: "Frog Pump Max Reps", emoji: "🐸", reps: "4 sets to failure", desc: "Perform frog pumps until you can't do anymore. Pure glute hypertrophy stimulus."},
+                    {name: "Static Lunge Holds", emoji: "🦵", reps: "3 sets × 45 seconds each leg", desc: "Hold bottom of lunge position. Isometric quad and glute work."},
+                    {name: "Lateral Leg Raises", emoji: "📐", reps: "4 sets × 25 reps each", desc: "Standing, lift leg straight out to side. Outer glute and hip strengthening."},
+                    {name: "Sissy Squats", emoji: "💪", reps: "3 sets × 10 reps", desc: "Lean back while bending knees, lower down. Advanced quad exercise. Use support."},
+                    {name: "Hollow Body Hold", emoji: "⭕", reps: "3 sets × 45 seconds", desc: "Lie on back, lift shoulders and legs. Core strength foundation."}
+                ]
+            },
+            18: {
+                title: "Metabolic Conditioning",
+                quote: "Your only limit is you. And girl, you're limitless! 🔥👑",
+                exercises: [
+                    {name: "Squat to Lunge Complex", emoji: "🔄", reps: "4 sets × full complex", desc: "5 squats, 5 lunges each leg, 5 jump squats. No rest. Metabolic challenge."},
+                    {name: "Bridge to Leg Curl", emoji: "🌉", reps: "4 sets × 15 reps", desc: "Bridge up, walk feet out, walk back in, lower. Hamstring and glute combo."},
+                    {name: "Speed Skaters", emoji: "⛸️", reps: "3 sets × 45 seconds", desc: "Fast lateral jumps side to side. Speed and agility work. Touch ground each side."},
+                    {name: "Reverse Leg Lifts", emoji: "⬆️", reps: "3 sets × 20 reps", desc: "Lie face down, lift both legs off ground. Lower glute and hamstring activation."},
+                    {name: "Pop Squats", emoji: "💥", reps: "4 sets × 20 reps", desc: "Jump feet out to squat, jump back to standing. Fast tempo metabolic work."},
+                    {name: "V-Ups", emoji: "✌️", reps: "3 sets × 15 reps", desc: "Lie flat, lift arms and legs to meet in middle. Advanced core exercise."}
+                ]
+            },
+            19: {
+                title: "Unilateral Strength",
+                quote: "Balance in fitness, balance in life. You're finding yours! ⚖️✨",
+                exercises: [
+                    {name: "Single-Leg Deadlift Complex", emoji: "🦩", reps: "3 sets × 10 reps each leg", desc: "Deadlift + knee drive + kickback on same leg. Complete movement sequence."},
+                    {name: "Split Stance Hip Thrust", emoji: "✂️", reps: "4 sets × 15 reps each", desc: "One foot forward, one back. Hip thrust with split stance. Unique glute angle."},
+                    {name: "Single-Leg Box Squats", emoji: "📦", reps: "3 sets × 10 reps each", desc: "Sit back to chair on one leg, stand up. Builds single leg strength safely."},
+                    {name: "Standing Abduction Hold", emoji: "⏱️", reps: "3 sets × 30 seconds each", desc: "Hold leg out to side as high as possible. Isometric outer glute work."},
+                    {name: "Kickback to Fire Hydrant", emoji: "🔥", reps: "3 sets × 12 reps each", desc: "From all fours, kickback then rotate to fire hydrant. Combination movement."},
+                    {name: "Leg Scissors", emoji: "✂️", reps: "3 sets × 30 reps", desc: "Lie on back, legs elevated, alternate crossing legs over and under. Hip flexors."}
+                ]
+            },
+            20: {
+                title: "Peak Week Power",
+                quote: "This is YOUR time to shine! Show yourself what you're made of! ⚡🌟",
+                exercises: [
+                    {name: "Depth Jump to Squat", emoji: "🎯", reps: "4 sets × 10 reps", desc: "Step off platform, land and immediately squat. Reactive strength training."},
+                    {name: "Weighted Bridge Holds", emoji: "📚", reps: "4 sets × 45 seconds", desc: "Hold bridge with book or backpack on hips. Progressive overload method."},
+                    {name: "Explosive Lunge Switches", emoji: "⚡", reps: "3 sets × 20 total", desc: "Jump and switch legs rapidly in air. Maximum power and coordination."},
+                    {name: "Hip Circle", emoji: "⭕", reps: "3 sets × 12 each direction", desc: "Standing, make large circles with leg. Full hip mobility and control."},
+                    {name: "Prisoner Squat Jumps", emoji: "🙌", reps: "4 sets × 15 reps", desc: "Hands behind head, jump squats. Removes arm assistance for more leg work."},
+                    {name: "Seal Jacks", emoji: "🦭", reps: "3 sets × 30 reps", desc: "Jumping jacks with arm claps in front. Cardio conditioning finisher."}
+                ]
+            },
+            21: {
+                title: "Week 3 Champion",
+                quote: "Three weeks strong! The transformation is real and so are you! 🏆💖",
+                exercises: [
+                    {name: "Ultimate Squat Ladder", emoji: "🪜", reps: "1-10 ladder up and down", desc: "1 squat, rest 10 sec, 2 squats, rest, continue to 10, then back down. 100 total."},
+                    {name: "Bridge Marathon", emoji: "🏃", reps: "5 minutes continuous", desc: "Continuous glute bridges for 5 full minutes. Short breaks only if absolutely needed."},
+                    {name: "Walking Lunge Circuit", emoji: "🔄", reps: "200 total steps", desc: "Complete 200 walking lunges. Take breaks as needed but finish them all!"},
+                    {name: "Glute Circuit Burnout", emoji: "🔥", reps: "5 rounds no rest", desc: "10 kickbacks + 10 fire hydrants + 10 circles each leg. Glute destruction."},
+                    {name: "Wall Sit Competition", emoji: "🏆", reps: "3 max efforts", desc: "Hold as long as possible. Try to beat 2 minutes! You're stronger now."},
+                    {name: "Victory Celebration Flow", emoji: "🎊", reps: "20 minutes", desc: "Full body stretch and mobility. Week 3 complete! You're incredible! Keep going!"}
+                ]
+            },
+            22: {
+                title: "Advanced Techniques",
+                quote: "Advanced moves for an advanced athlete. That's you now! 🚀💪",
+                exercises: [
+                    {name: "1.5 Rep Hip Thrusts", emoji: "🔢", reps: "4 sets × 12 reps", desc: "Full thrust, down halfway, back up, full down equals one rep. Advanced method."},
+                    {name: "Dragon Flags", emoji: "🐉", reps: "3 sets × 8 reps", desc: "Lie on back, lift entire body straight up using core. Very advanced core exercise."},
+                    {name: "Plyometric Lunges", emoji: "💥", reps: "4 sets × 16 total", desc: "Maximum height on each jump switch. Power focus over speed."},
+                    {name: "Elevated Leg Circles", emoji: "⭕", reps: "3 sets × 15 each way per leg", desc: "Foot on chair, standing leg makes circles. Balance and mobility challenge."},
+                    {name: "Tempo Curtsy Lunges", emoji: "⏱️", reps: "3 sets × 10 reps each", desc: "4 seconds down, 1 second hold, 1 second up. Time under tension method."},
+                    {name: "Turkish Get-Up", emoji: "🇹🇷", reps: "3 sets × 5 reps each side", desc: "Complex movement from lying to standing. Full body coordination and strength."}
+                ]
+            },
+            23: {
+                title: "Volume Training",
+                quote: "High volume, high results! Your dedication is paying off! 📈✨",
+                exercises: [
+                    {name: "High-Rep Squats", emoji: "💯", reps: "5 sets × 25 reps", desc: "Moderate pace, focus on endurance. 125 total squats. Muscular endurance builder."},
+                    {name: "Continuous Bridges", emoji: "♾️", reps: "4 sets × 40 reps", desc: "Non-stop glute bridges. Feel the burn. This is where champions are made."},
+                    {name: "Lunge Accumulation", emoji: "📈", reps: "5 sets × 20 each leg", desc: "100 lunges per leg total. Mental toughness and endurance training."},
+                    {name: "Leg Raise Ladder", emoji: "🪜", reps: "1-15 ladder", desc: "Side leg raise: 1 rep, then 2, up to 15 reps. Each leg. Pure volume."},
+                    {name: "Burpee Pyramid", emoji: "🔺", reps: "1-5-1 pyramid", desc: "1,2,3,4,5,4,3,2,1 burpees with 10 second rests. 25 total burpees."},
+                    {name: "Full Body Stretch Circuit", emoji: "🧘", reps: "3 rounds × 10 positions", desc: "30 seconds each stretch. Address every muscle group worked today."}
+                ]
+            },
+            24: {
+                title: "Strength Peaks",
+                quote: "Your strength is your power. Own it, queen! 👑💎",
+                exercises: [
+                    {name: "Loaded Squat Holds", emoji: "🎒", reps: "4 sets × 60 seconds", desc: "Hold squat with backpack or weight. Isometric strength at multiple angles."},
+                    {name: "Eccentric Hip Thrusts", emoji: "⬇️", reps: "4 sets × 10 reps", desc: "5 second lower on each rep. Eccentric emphasis builds massive strength."},
+                    {name: "Single-Leg Squat Progressions", emoji: "🔫", reps: "4 sets × 8 reps each", desc: "Use less assistance than before. Progressive overload in action."},
+                    {name: "Isometric Leg Hold Series", emoji: "🦵", reps: "3 sets × all angles", desc: "Hold leg at 30°, 60°, 90° for 20 seconds each. Front, side, back."},
+                    {name: "Plyo Lunge to Jump", emoji: "🚀", reps: "3 sets × 10 reps each", desc: "Lunge, explode up into maximum vertical jump. Power development."},
+                    {name: "Windshield Wipers", emoji: "🪟", reps: "3 sets × 12 reps", desc: "Legs up, rotate side to side. Advanced oblique and hip mobility."}
+                ]
+            },
+            25: {
+                title: "Endurance Mastery",
+                quote: "Endurance isn't just physical, it's mental. You've mastered both! 🧠💪",
+                exercises: [
+                    {name: "20-Minute EMOM Squats", emoji: "⏰", reps: "Every minute: 15 squats", desc: "15 squats at start of each minute, rest remainder. 20 minutes = 300 squats!"},
+                    {name: "Tabata Glute Bridges", emoji: "⚡", reps: "8 rounds: 20 sec on/10 sec off", desc: "Maximum bridges in 20 seconds, 10 second rest. Repeat 8 times."},
+                    {name: "Walking Lunge Miles", emoji: "🏃", reps: "500 total steps", desc: "The ultimate lunge challenge. Track your distance. Embrace the journey."},
+                    {name: "Plank to Downward Dog Flow", emoji: "🧘", reps: "3 sets × 20 reps", desc: "Flow between plank and downward dog. Active recovery and mobility."},
+                    {name: "Squat Hold Competition", emoji: "🏆", reps: "Beat 3 minutes", desc: "Can you hold a squat for 3 full minutes? Split into intervals if needed."},
+                    {name: "Foam Rolling Recovery", emoji: "🧊", reps: "15 minutes full body", desc: "Roll out every muscle. Focus on glutes, quads, hamstrings, IT bands."}
+                ]
+            },
+            26: {
+                title: "Peak Performance",
+                quote: "You are your only competition. And you're winning! 🥇✨",
+                exercises: [
+                    {name: "Max Effort Squat Test", emoji: "💪", reps: "Find your max reps", desc: "How many perfect form squats can you do? Test yourself! Compare to Day 1."},
+                    {name: "Glute Bridge Max Hold", emoji: "⏱️", reps: "Single max effort", desc: "Hold bridge position as long as possible. Try for 3 minutes!"},
+                    {name: "Lunge Complex Supreme", emoji: "👑", reps: "4 rounds full complex", desc: "10 forward + 10 reverse + 10 side + 10 curtsy each leg. Ultimate challenge."},
+                    {name: "Single-Leg Mastery", emoji: "🦩", reps: "All variations", desc: "Bridges, deadlifts, squats. 10 reps each exercise, each leg. Pure strength."},
+                    {name: "Plyometric Finale", emoji: "💥", reps: "5 sets × complex", desc: "10 jump squats + 10 lunge jumps + 10 burpees. No rest between exercises."},
+                    {name: "Meditation & Stretch", emoji: "🕉️", reps: "20 minutes", desc: "Deep stretching and meditation. Reflect on your incredible journey so far."}
+                ]
+            },
+            27: {
+                title: "Transformation Week",
+                quote: "Look how far you've come! The best is yet to come! 🦋💖",
+                exercises: [
+                    {name: "Every Rep Counts Squats", emoji: "🎯", reps: "10 sets × 20 reps", desc: "200 total squats with rest between sets. Volume accumulation method."},
+                    {name: "Bridge Variations Circuit", emoji: "🌈", reps: "5 rounds all types", desc: "Regular, single-leg, pulses, marching, elevated. 20 reps each per round."},
+                    {name: "Lunge Pattern Mastery", emoji: "🎨", reps: "All 8 directions", desc: "Forward, back, side, curtsy, diagonal all directions. 12 reps each leg."},
+                    {name: "Kickback Marathon", emoji: "🦓", reps: "100 reps each leg", desc: "Donkey kicks. Take breaks but complete all 100 on each leg. You got this!"},
+                    {name: "Core Crusher Circuit", emoji: "💪", reps: "4 rounds", desc: "30 sec plank + 20 mountain climbers + 20 bicycle crunches + 15 V-ups."},
+                    {name: "Active Recovery Walk", emoji: "🚶", reps: "30 minutes", desc: "Light walk outdoors. Enjoy movement. Reflect on your transformation."}
+                ]
+            },
+            28: {
+                title: "Week 4 Victory",
+                quote: "Final week! Finish strong, finish proud! You're almost there! 🎊👑",
+                exercises: [
+                    {name: "Champion Squat Pyramid", emoji: "🏔️", reps: "1-20-1 pyramid", desc: "1 squat up to 20, then back down to 1. 400 total squats! You're amazing!"},
+                    {name: "Ultimate Glute Burnout", emoji: "🔥", reps: "To complete failure", desc: "Bridges until you literally cannot do one more. Then 10 more pulses!"},
+                    {name: "Walking Lunge Final Test", emoji: "🏆", reps: "Personal best attempt", desc: "Beat your previous record. How far can you go? Write it down!"},
+                    {name: "Full Leg Circuit", emoji: "💯", reps: "10 rounds for time", desc: "10 squats + 10 lunges + 10 bridges + 10 kickbacks. Track your time!"},
+                    {name: "Victory Cardio Dance", emoji: "💃", reps: "15 minutes", desc: "Put on your favorite music and dance! Celebrate your strength!"},
+                    {name: "Celebration Stretch", emoji: "🎉", reps: "25 minutes deep stretch", desc: "Week 4 complete! You're so close to the end. Incredible work!"}
+                ]
+            },
+            29: {
+                title: "Final Push",
+                quote: "One more day! Give it everything you've got! This is YOUR moment! 🔥🍑",
+                exercises: [
+                    {name: "Everything Squat Complex", emoji: "🌟", reps: "5 rounds full series", desc: "20 regular + 20 sumo + 20 pulses + 10 jumps + 20 tempo. Beast mode!"},
+                    {name: "Bridge to the Limit", emoji: "♾️", reps: "300 total reps", desc: "Mix all bridge variations. Whatever it takes to reach 300 total. You're unstoppable!"},
+                    {name: "Lunge Gauntlet", emoji: "🔥", reps: "All patterns × 15 each", desc: "Every lunge variation you've learned. 15 reps each leg, all types."},
+                    {name: "Single-Leg Showcase", emoji: "👑", reps: "Full circuit both legs", desc: "All single-leg exercises back to back. 15 reps each. Show your strength!"},
+                    {name: "Cardio Explosion", emoji: "💥", reps: "20 minutes HIIT", desc: "Mix all plyometric exercises. 30 seconds work, 15 seconds rest. Burn it out!"},
+                    {name: "Mental Preparation", emoji: "🧠", reps: "Visualization", desc: "Tomorrow is the final day. Visualize crushing it. You're so ready!"}
+                ]
+            },
+            30: {
+                title: "FINAL DAY CHAMPION",
+                quote: "YOU DID IT! 30 DAYS COMPLETE! You're a champion! Be SO proud! 🏆👑🎉🍑",
+                exercises: [
+                    {name: "Victory Lap: 500 Squats", emoji: "🏆", reps: "500 total (take breaks)", desc: "You started at Day 1. Now prove how strong you are. 500 squats. You. Can. Do. This!"},
+                    {name: "Glute Bridge Celebration", emoji: "🎊", reps: "200 total all variations", desc: "200 bridges using every variation you've mastered. Show what you've built!"},
+                    {name: "The Final Lunge Journey", emoji: "🛤️", reps: "1000 steps total", desc: "Walking lunges. 1000 steps. Write your name with your strength. Legendary!"},
+                    {name: "Complete Exhibition", emoji: "💎", reps: "Every exercise × 20", desc: "One set of every single exercise you've done this month. 20 reps each. Showcase!"},
+                    {name: "Champion's Cardio", emoji: "👑", reps: "30 minutes victory cardio", desc: "Dance, jump, celebrate! You're a champion! 30 days complete! Unbelievable!"},
+                    {name: "Victory Meditation", emoji: "🌟", reps: "30 minutes", desc: "30 DAYS COMPLETE! Stretch, breathe, and be proud. You transformed your body and mind. You're absolutely incredible! Take progress photos. You earned this! 🎉🍑👑"}
+                ]
+            }
+        };
+
+        let completedDays = {};
+        let currentDay = null;
+
+        function loadProgress() {
+            const saved = localStorage.getItem('bootyChallenge');
+            if (saved) {
+                completedDays = JSON.parse(saved);
+            }
+            updateProgressCount();
+        }
+
+        function saveProgress() {
+            localStorage.setItem('bootyChallenge', JSON.stringify(completedDays));
+        }
+
+        function updateProgressCount() {
+            const count = Object.keys(completedDays).length;
+            const percentage = Math.round((count / 30) * 100);
+            
+            document.getElementById('progress-count').textContent = count;
+            document.getElementById('progress-percentage').textContent = percentage + '%';
+            
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = percentage + '%';
+        }
+
+        function renderDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            dashboard.innerHTML = '';
+            
+            for (let i = 1; i <= 30; i++) {
+                const card = document.createElement('div');
+                card.className = 'day-card' + (completedDays[i] ? ' completed' : '');
+                card.innerHTML = `
+                    ${completedDays[i] ? '<div class="completed-badge">✅</div>' : ''}
+                    <div class="day-number">Day ${i}</div>
+                    <div class="day-title">${workouts[i].title}</div>
+                `;
+                card.onclick = () => showWorkout(i);
+                dashboard.appendChild(card);
+            }
+        }
+
+        function showWorkout(day) {
+            currentDay = day;
+            const workout = workouts[day];
+            
+            document.getElementById('workout-day').textContent = `Day ${day}: ${workout.title}`;
+            
+            const exerciseList = document.getElementById('exercise-list');
+            exerciseList.innerHTML = '';
+            
+            workout.exercises.forEach((exercise, index) => {
+                const exerciseNumber = index + 1;
+                const mediaKey = `${currentDay}-${exerciseNumber}`;
+                const mediaUrl = mediaSources[mediaKey];
+                
+                const item = document.createElement('div');
+                item.className = 'exercise-item';
+                
+                // Create media content
+                let mediaContent;
+                if (mediaUrl && mediaUrl !== 'placeholder') {
+                    // Verificar se é link do YouTube
+                    if (isYouTubeUrl(mediaUrl)) {
+                        const videoId = getYouTubeID(mediaUrl);
+                        if (videoId) {
+                            // Autoplay e mute no YouTube (primeiro vídeo apenas autoplay)
+                            const autoplayParam = exerciseNumber === 1 ? '&autoplay=1' : '';
+                            mediaContent = `
+                                <iframe 
+                                    width="100%" 
+                                    height="100%" 
+                                    src="https://www.youtube.com/embed/${videoId}?mute=1&loop=1&playlist=${videoId}${autoplayParam}" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                                </iframe>
+                            `;
+                        }
+                    }
+                    // Verificar se é imagem
+                    else if (/\.(jpg|jpeg|png|gif|webp)$/i.test(mediaUrl)) {
+                        mediaContent = `<img src="${mediaUrl}" alt="${exercise.name}">`;
+                    }
+                    // É vídeo local
+                    else {
+                        const autoplayAttr = exerciseNumber === 1 ? 'autoplay' : '';
+                        mediaContent = `
+                            <video controls loop playsinline muted ${autoplayAttr}>
+                                <source src="${mediaUrl}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        `;
+                    }
+                } else {
+                    // Show placeholder
+                    mediaContent = `
+                        <div class="exercise-media-placeholder">
+                            <div>${exercise.emoji}</div>
+                            <div class="placeholder-text">Video Coming Soon<br><small>Day ${currentDay} - Ex ${exerciseNumber}</small></div>
+                        </div>
+                    `;
+                }
+                
+                item.innerHTML = `
+                    <div class="exercise-media">
+                        ${mediaContent}
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-name">
+                            <span class="exercise-emoji">${exercise.emoji}</span>
+                            <span>${exercise.name}</span>
+                        </div>
+                        <div class="exercise-reps">${exercise.reps}</div>
+                        <div class="exercise-description">${exercise.desc}</div>
+                    </div>
+                `;
+                exerciseList.appendChild(item);
+            });
+            
+            // Add motivational quote
+            const quoteDiv = document.createElement('div');
+            quoteDiv.className = 'motivational-quote';
+            quoteDiv.innerHTML = `<p>${workout.quote}</p>`;
+            exerciseList.appendChild(quoteDiv);
+            
+            updateCompleteButton();
+            document.getElementById('dashboard-view').style.display = 'none';
+            document.getElementById('workout-view').classList.add('active');
+        }
+
+        function showDashboard() {
+            document.getElementById('workout-view').classList.remove('active');
+            document.getElementById('dashboard-view').style.display = 'block';
+            currentDay = null;
+        }
+
+        function toggleComplete() {
+            if (completedDays[currentDay]) {
+                delete completedDays[currentDay];
+            } else {
+                completedDays[currentDay] = true;
+            }
+            saveProgress();
+            updateProgressCount();
+            updateCompleteButton();
+            renderDashboard();
+            
+            // Se marcar como completo, volta automaticamente para o dashboard
+            if (completedDays[currentDay]) {
+                setTimeout(() => {
+                    showDashboard();
+                }, 500); // Pequeno delay para feedback visual
+            }
+        }
+
+        function updateCompleteButton() {
+            const button = document.getElementById('complete-button');
+            const buttonText = document.getElementById('button-text');
+            
+            if (completedDays[currentDay]) {
+                button.classList.add('completed');
+                buttonText.textContent = 'Completed ✅';
+            } else {
+                button.classList.remove('completed');
+                buttonText.textContent = 'Mark as Completed ✅';
+            }
+        }
+
+        loadProgress();
+        renderDashboard();
+    </script>
+</body>
+</html>
